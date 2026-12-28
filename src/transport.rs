@@ -179,7 +179,7 @@ pub enum TransportError {
 /// let medium = HomogeneousMedium::<Kilometer>::try_new(0.1, 0.2).unwrap();
 /// let ray = Ray::new(
 ///     Position::<Center, Frame, Kilometer>::new(0.0, 0.0, 0.0),
-///     CartesianDirection::<Frame>::new(0.0, 0.0, 1.0),
+///     CartesianDirection::<Frame>::new(0.0, 0.0, 1.0).unwrap(),
 /// );
 /// let tau = integrate_optical_depth(
 ///     &medium,
@@ -404,7 +404,7 @@ mod tests {
         let medium = HomogeneousMedium::<qtty::unit::Kilometer>::try_new(0.1, 0.2).unwrap();
         let ray = Ray::new(
             Position::<Center, Frame, qtty::unit::Kilometer>::new(0.0, 0.0, 0.0),
-            CartesianDirection::<Frame>::new(0.0, 0.0, 1.0),
+            CartesianDirection::<Frame>::new(0.0, 0.0, 1.0).unwrap(),
         );
         (medium, ray)
     }

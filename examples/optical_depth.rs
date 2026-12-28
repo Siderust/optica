@@ -43,7 +43,7 @@ fn main() {
     // Vertical ray from ground to 20 km altitude
     let ray = Ray::new(
         Position::<EarthCenter, Enu, Kilometer>::new(0.0, 0.0, 0.0),
-        CartesianDirection::<Enu>::new(0.0, 0.0, 1.0),
+        CartesianDirection::<Enu>::new(0.0, 0.0, 1.0).unwrap(),
     );
     let segment = RaySegment::new(Kilometers::new(0.0), Kilometers::new(20.0));
 

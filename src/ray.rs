@@ -31,7 +31,7 @@ use qtty::Quantity;
 ///
 /// let ray = Ray::new(
 ///     Position::<Center, Frame, Kilometer>::new(0.0, 0.0, 0.0),
-///     CartesianDirection::<Frame>::new(0.0, 0.0, 1.0),
+///     CartesianDirection::<Frame>::new(0.0, 0.0, 1.0).unwrap(),
 /// );
 /// assert_eq!(ray.origin.as_array()[2].value(), 0.0);
 /// ```
