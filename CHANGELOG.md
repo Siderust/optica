@@ -7,6 +7,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project adheres to [Semantic Versioning](https://semver.org/) starting at 1.0;
 pre-1.0 minor releases may contain breaking changes.
 
+## [0.6.0] - 2026-12-28
+### BREAKING CHANGE
+- Optica now requires Rust 1.85. Callers passing quantities
+or geometry across the public API must use qtty 0.10 and affn 0.13.
+
+### Fix
+- **release**: preserve historical changelog entries verbatim
+
 ## [0.5.0] - Unreleased
 
 ### Changed
