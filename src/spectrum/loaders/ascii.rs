@@ -23,7 +23,7 @@
 //! `#`-prefixed comment lines are skipped) and returns a
 //! [`SampledSpectrum<X, Y>`](crate::spectrum::SampledSpectrum)
 //! with the supplied [`Interpolation`] /
-//! [`OutOfRange`](crate::spectrum::OutOfRange) policies and optional
+//! [`OutOfRange`] policies and optional
 //! [`Provenance`]. Per-axis multiplicative scale factors are applied
 //! *before* the raw values are wrapped in typed quantities, providing
 //! the canonical hook for unit conversion (e.g. micrometre input

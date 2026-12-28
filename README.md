@@ -38,23 +38,25 @@ constants, ephemerides, or observatory presets.
 
 ## Installation
 
-```toml
-[dependencies]
-optica = "0.4"
+This branch requires Rust 1.85 or newer. If you pass quantities or geometry
+directly to Optica, use `qtty` 0.10 and `affn` 0.13 with this branch.
+
+To install the latest published release with the default `std` feature:
+
+```sh
+cargo add optica
 ```
 
-Default features include `std`. Opt out for `no_std` + alloc:
+For `no_std` with allocation:
 
-```toml
-[dependencies]
-optica = { version = "0.4", default-features = false, features = ["alloc"] }
+```sh
+cargo add optica --no-default-features --features alloc
 ```
 
-Enable Serde serialization:
+With Serde serialization:
 
-```toml
-[dependencies]
-optica = { version = "0.4", features = ["serde"] }
+```sh
+cargo add optica --features serde
 ```
 
 ## Feature flags
@@ -151,7 +153,7 @@ impl ReferenceFrame for LocalFrame {
 let medium = HomogeneousMedium::<Kilometer>::try_new(0.1, 0.2).unwrap();
 let ray = Ray::new(
     Position::<Origin, LocalFrame, Kilometer>::new(0.0, 0.0, 0.0),
-    CartesianDirection::<LocalFrame>::new(0.0, 0.0, 1.0),
+    CartesianDirection::<LocalFrame>::new(0.0, 0.0, 1.0).unwrap(),
 );
 let tau = integrate_optical_depth(
     &medium,

@@ -14,7 +14,7 @@
 use qtty::angular::Radians;
 use qtty::length::Nanometers;
 use qtty::unit::{Nanometer, Radian};
-use qtty::{Dimensionless, Quantity, Unit};
+use qtty::{ConversionFactor, Dimensionless, Quantity, Unit};
 #[cfg(not(feature = "std"))]
 use qtty::{Real, Transcendental};
 
@@ -28,13 +28,26 @@ use qtty::{Real, Transcendental};
 ///
 /// let value = Quantity::<ScatteringFactor>::new(0.25);
 /// assert_eq!(value.value(), 0.25);
+/// assert_eq!(qtty::length::Nanometers::new(400.0).scale_by(value).value(), 100.0);
+/// ```
+///
+/// Scattering factors and optical depths are distinct dimensionless quantities.
+///
+/// ```compile_fail
+/// use optica::phase::ScatteringFactor;
+/// use qtty::{dimensionless::OpticalDepth, Quantity};
+///
+/// let _ = Quantity::<ScatteringFactor>::new(0.25).to::<OpticalDepth>();
 /// ```
 #[derive(Copy, Clone, Debug, PartialEq)]
 pub struct ScatteringFactor;
 
+impl qtty::QuantityKind for ScatteringFactor {}
+
 impl Unit for ScatteringFactor {
-    const RATIO: f64 = 1.0;
+    const FACTOR: ConversionFactor = ConversionFactor::unity();
     type Dim = Dimensionless;
+    type Kind = Self;
     const SYMBOL: &'static str = "";
 }
 
