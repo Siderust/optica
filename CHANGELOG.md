@@ -7,6 +7,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project adheres to [Semantic Versioning](https://semver.org/) starting at 1.0;
 pre-1.0 minor releases may contain breaking changes.
 
+## [0.7.0] - 2027-01-01
+### BREAKING CHANGE
+- use affn 0.14 for the affn types that appear in this
+crate's public API.
+
 ## [0.6.0] - 2026-12-28
 ### BREAKING CHANGE
 - Optica now requires Rust 1.85. Callers passing quantities
