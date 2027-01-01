@@ -39,7 +39,7 @@ constants, ephemerides, or observatory presets.
 ## Installation
 
 This branch requires Rust 1.85 or newer. If you pass quantities or geometry
-directly to Optica, use `qtty` 0.10 and `affn` 0.13 with this branch.
+directly to Optica, use `qtty` 0.10 and `affn` 0.14 with this branch.
 
 To install the latest published release with the default `std` feature:
 
